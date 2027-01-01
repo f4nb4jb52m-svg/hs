@@ -1,0 +1,24 @@
+{
+  "name": "HS — Your Personal Fitness Coach",
+  "short_name": "HS",
+  "description": "Home fitness and personal training. Bodyweight programs, guided workouts, offline. Free.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "portrait",
+  "background_color": "#0d1418",
+  "theme_color": "#0d1418",
+  "categories": ["health", "fitness", "sports"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Quick workout", "short_name": "Quick", "url": "./index.html#/generate?quick=1" },
+    { "name": "Exercise library", "short_name": "Library", "url": "./index.html#/train" }
+  ]
+}

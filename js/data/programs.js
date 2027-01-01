@@ -1,0 +1,133 @@
+// Training programs (brief section 09). Each program is a real structure:
+// level, duration, weekly schedule, session length, exercise focus and progression rule.
+// Sessions are built by the generator from these parameters, so a program day is a
+// deterministic, reproducible workout rather than a hand-written list.
+
+export const PROGRAMS = [
+  {
+    id: 'starter-7', level: 'beginner', days: 7, perWeek: 3, minutes: 15,
+    name: ['7-Day Fitness Starter', 'بداية اللياقة — ٧ أيام'],
+    objective: ['Start the habit with short, low-impact sessions.', 'بدء العادة بجلسات قصيرة منخفضة الأثر.'],
+    desc: ['One week, three short sessions and four rest days. The goal is to finish every session feeling able to do the next one.', 'أسبوع واحد، ٣ جلسات قصيرة و٤ أيام راحة. الهدف إنك تخلص كل جلسة قادر على اللي بعدها.'],
+    focus: ['fullBody', 'cardio'],
+    week: ['work', 'rest', 'work', 'rest', 'work', 'rest', 'rest'],
+    progression: ['Add five seconds to each work interval if all three sessions feel comfortable.', 'زوّد ٥ ثواني لكل فترة شغل لو الـ٣ جلسات حسيتها مريحة.'],
+    completion: ['Complete all three sessions in the week.', 'خلّص الـ٣ جلسات في الأسبوع.'],
+  },
+  {
+    id: 'cardio-14', level: 'beginner', days: 14, perWeek: 4, minutes: 20,
+    name: ['14-Day Cardio Foundation', 'أساس الكارديو — ١٤ يوم'],
+    objective: ['Build an aerobic base with steady, low-impact intervals.', 'بناء قاعدة هوائية بفترات ثابتة منخفضة الأثر.'],
+    desc: ['Two weeks of steady intervals that raise the heart rate without jumping. Suitable for anyone restarting training.', 'أسبوعين فترات ثابتة ترفع معدل الضربات من غير نط. مناسبة لأي حد راجع للتمرين.'],
+    focus: ['cardio', 'lowImpact'],
+    week: ['work', 'rest', 'work', 'work', 'rest', 'work', 'rest'],
+    progression: ['Every four sessions, extend the work interval by ten seconds and keep the rest the same.', 'كل ٤ جلسات، زوّد فترة الشغل ١٠ ثواني وخلي الراحة زي ما هي.'],
+    completion: ['Eight sessions completed with no more than one missed week.', '٨ جلسات مكتملة من غير ما تفوت أكتر من أسبوع.'],
+  },
+  {
+    id: 'movement-21', level: 'beginner', days: 21, perWeek: 4, minutes: 20,
+    name: ['21-Day Movement Challenge', 'تحدي الحركة — ٢١ يوم'],
+    objective: ['Learn the six main movement patterns with clean technique.', 'تعلّم أنماط الحركة الستة الأساسية بأداء نظيف.'],
+    desc: ['Three weeks that rotate squat, hinge, push, pull-free core, lunge and carry patterns, with mobility work between.', '٣ أسابيع بتلف بين القرفصاء والدفع والطعن والبطن، مع شغل مرونة بينهم.'],
+    focus: ['fullBody', 'lower', 'core'],
+    week: ['work', 'rest', 'work', 'work', 'rest', 'work', 'rest'],
+    progression: ['Add one repetition per set every week while keeping the tempo slow.', 'زوّد تكرار لكل مجموعة كل أسبوع مع الحفاظ على إيقاع بطيء.'],
+    completion: ['Twelve sessions completed.', '١٢ جلسة مكتملة.'],
+  },
+  {
+    id: 'journey-30', level: 'beginner', days: 30, perWeek: 4, minutes: 25,
+    name: ['30-Day Beginner Fitness Journey', 'رحلة المبتدئ — ٣٠ يوم'],
+    objective: ['A full month of consistent training and a measured reassessment at the end.', 'شهر كامل تمرين منتظم وتقييم جديد في الآخر.'],
+    desc: ['Four weeks of progressive full-body sessions. Reassess at the end of week four and let the app move your level if the results justify it.', '٤ أسابيع جلسات متدرجة للجسم كله. أعد التقييم آخر الأسبوع الرابع وسيب التطبيق يغيّر مستواك لو النتايج تستاهل.'],
+    focus: ['fullBody', 'cardio', 'lower', 'core'],
+    week: ['work', 'rest', 'work', 'work', 'rest', 'work', 'rest'],
+    progression: ['Every week, either add one set or add five seconds to the work intervals — not both.', 'كل أسبوع، يا تضيف مجموعة يا تضيف ٥ ثواني للفترات — مش الاتنين.'],
+    completion: ['Fourteen sessions and a completed reassessment.', '١٤ جلسة وتقييم جديد كامل.'],
+  },
+  {
+    id: 'endurance-14', level: 'intermediate', days: 14, perWeek: 5, minutes: 30,
+    name: ['14-Day Endurance Builder', 'بناء التحمل — ١٤ يوم'],
+    objective: ['Raise work capacity with longer intervals and shorter rest.', 'رفع القدرة على الشغل بفترات أطول وراحة أقصر.'],
+    desc: ['Five sessions a week with circuit-style work. Rest drops by five seconds each week while the volume stays the same.', '٥ جلسات في الأسبوع بنظام الدوائر. الراحة تقل ٥ ثواني كل أسبوع والحجم ثابت.'],
+    focus: ['cardio', 'fullBody', 'core'],
+    week: ['work', 'work', 'rest', 'work', 'work', 'work', 'rest'],
+    progression: ['Reduce rest by five seconds every week before adding volume.', 'قلل الراحة ٥ ثواني كل أسبوع قبل ما تزود الحجم.'],
+    completion: ['Ten sessions completed.', '١٠ جلسات مكتملة.'],
+  },
+  {
+    id: 'cardio-30', level: 'intermediate', days: 30, perWeek: 5, minutes: 30,
+    name: ['30-Day Cardio Development', 'تطوير الكارديو — ٣٠ يوم'],
+    objective: ['Improve aerobic and anaerobic capacity across a month.', 'تحسين القدرة الهوائية واللاهوائية خلال شهر.'],
+    desc: ['Two hard days, two steady days and one long day each week, with two rest days. Intensity alternates so recovery keeps up.', 'يومين شدة ويومين ثابتين ويوم طويل كل أسبوع، مع يومين راحة. الشدة بتبدل عشان الاستشفاء يلحق.'],
+    focus: ['cardio', 'explosive', 'fullBody'],
+    week: ['work', 'work', 'rest', 'work', 'work', 'work', 'rest'],
+    progression: ['Add one round to the circuit every two weeks.', 'زوّد دورة للدائرة كل أسبوعين.'],
+    completion: ['Twenty sessions completed.', '٢٠ جلسة مكتملة.'],
+  },
+  {
+    id: 'conditioning-30', level: 'intermediate', days: 30, perWeek: 4, minutes: 35,
+    name: ['30-Day Bodyweight Conditioning', 'إعداد بوزن الجسم — ٣٠ يوم'],
+    objective: ['Build strength endurance in every major pattern without equipment.', 'بناء تحمل القوة في كل الأنماط الأساسية من غير أدوات.'],
+    desc: ['Four sessions a week alternating push, lower body and core emphasis, with one conditioning day.', '٤ جلسات في الأسبوع بتبديل بين الدفع والجزء السفلي والبطن، مع يوم لياقة.'],
+    focus: ['upper', 'lower', 'core', 'fullBody'],
+    week: ['work', 'rest', 'work', 'work', 'rest', 'work', 'rest'],
+    progression: ['Move to the harder variation of one exercise per week once all sets are completed.', 'انتقل للنسخة الأصعب لتمرين واحد كل أسبوع بعد ما تخلص كل المجموعات.'],
+    completion: ['Sixteen sessions completed.', '١٦ جلسة مكتملة.'],
+  },
+  {
+    id: 'athletic-45', level: 'intermediate', days: 45, perWeek: 5, minutes: 40,
+    name: ['45-Day Athletic Fitness', 'اللياقة الرياضية — ٤٥ يوم'],
+    objective: ['Combine strength, power and conditioning into an athletic week.', 'دمج القوة والقوة الانفجارية واللياقة في أسبوع رياضي.'],
+    desc: ['Six and a half weeks: two strength days, two conditioning days, one power day, two rest days.', '٦ أسابيع ونص: يومين قوة، يومين لياقة، يوم قوة انفجارية، ويومين راحة.'],
+    focus: ['fullBody', 'explosive', 'core', 'cardio'],
+    week: ['work', 'work', 'rest', 'work', 'work', 'work', 'rest'],
+    progression: ['Add one rep to the power movements and one set to the strength movements every two weeks.', 'زوّد تكرار في تمارين القوة الانفجارية ومجموعة في تمارين القوة كل أسبوعين.'],
+    completion: ['Twenty-four sessions completed.', '٢٤ جلسة مكتملة.'],
+  },
+  {
+    id: 'advanced-cardio-30', level: 'advanced', days: 30, perWeek: 6, minutes: 35,
+    name: ['30-Day Advanced Cardio', 'كارديو متقدم — ٣٠ يوم'],
+    objective: ['Push aerobic and anaerobic capacity with high-density intervals.', 'دفع القدرة الهوائية واللاهوائية بفترات عالية الكثافة.'],
+    desc: ['Six training days, one rest day. Two threshold days, two interval days, one long day and one power day.', '٦ أيام تمرين ويوم راحة. يومين عتبة، يومين فترات، يوم طويل، ويوم قوة انفجارية.'],
+    focus: ['cardio', 'explosive', 'fullBody'],
+    week: ['work', 'work', 'work', 'work', 'rest', 'work', 'work'],
+    progression: ['Shorten rest by five seconds every week; do not add volume in the same week.', 'قلل الراحة ٥ ثواني كل أسبوع؛ ما تزودش الحجم في نفس الأسبوع.'],
+    completion: ['Twenty-four sessions completed.', '٢٤ جلسة مكتملة.'],
+  },
+  {
+    id: 'hiit-45', level: 'advanced', days: 45, perWeek: 5, minutes: 30,
+    name: ['45-Day HIIT Performance', 'أداء HIIT — ٤٥ يوم'],
+    objective: ['Maximum work capacity in short, hard intervals.', 'أقصى قدرة على الشغل في فترات قصيرة وشديدة.'],
+    desc: ['Five HIIT sessions a week with two full rest days. Work intervals are short and hard; rest is long enough to keep quality high.', '٥ جلسات HIIT في الأسبوع ويومين راحة كاملة. الفترات قصيرة وشديدة والراحة طويلة كفاية للحفاظ على الجودة.'],
+    focus: ['explosive', 'cardio', 'fullBody'],
+    week: ['work', 'work', 'rest', 'work', 'work', 'work', 'rest'],
+    progression: ['Add one interval per session every two weeks, never shortening the rest below 20 seconds.', 'زوّد فترة كل أسبوعين، وما تنزلش بالراحة تحت ٢٠ ثانية.'],
+    completion: ['Twenty-four sessions completed.', '٢٤ جلسة مكتملة.'],
+  },
+  {
+    id: 'endurance-60', level: 'advanced', days: 60, perWeek: 5, minutes: 45,
+    name: ['60-Day Endurance Challenge', 'تحدي التحمل — ٦٠ يوم'],
+    objective: ['Build long-duration endurance and mental tolerance.', 'بناء تحمل طويل المدى وقدرة ذهنية على الاستمرار.'],
+    desc: ['Two months with one long session a week that grows by five minutes every two weeks.', 'شهرين مع جلسة طويلة كل أسبوع بتزيد ٥ دقايق كل أسبوعين.'],
+    focus: ['cardio', 'fullBody', 'core'],
+    week: ['work', 'work', 'rest', 'work', 'work', 'work', 'rest'],
+    progression: ['Add five minutes to the long session every two weeks.', 'زوّد ٥ دقايق للجلسة الطويلة كل أسبوعين.'],
+    completion: ['Forty sessions completed.', '٤٠ جلسة مكتملة.'],
+  },
+  {
+    id: 'athletic-90', level: 'advanced', days: 90, perWeek: 6, minutes: 45,
+    name: ['90-Day Athletic Development', 'التطوير الرياضي — ٩٠ يوم'],
+    objective: ['A full competitive block: strength, power, speed and endurance.', 'بلوك تنافسي كامل: قوة وقوة انفجارية وسرعة وتحمل.'],
+    desc: ['Three months of periodised training: base weeks, build weeks and two deload weeks. The hardest program in HS.', '٣ شهور تدريب مقسم لمراحل: أسابيع تأسيس، أسابيع بناء، وأسبوعين تخفيف. أصعب برنامج في HS.'],
+    focus: ['explosive', 'cardio', 'fullBody', 'upper', 'lower', 'core'],
+    week: ['work', 'work', 'work', 'rest', 'work', 'work', 'work'],
+    progression: ['Follow the block: two hard weeks, one easier week, repeat. The easier week is part of the program, not a failure.', 'اتبع البلوك: أسبوعين شدة وأسبوع أخف، وكرر. الأسبوع الأخف جزء من البرنامج مش فشل.'],
+    completion: ['Seventy-two sessions completed.', '٧٢ جلسة مكتملة.'],
+  },
+];
+
+export const PROGRAM_BY_ID = Object.freeze(
+  PROGRAMS.reduce((acc, p) => { acc[p.id] = p; return acc; }, {})
+);
+export const getProgram = (id) => PROGRAM_BY_ID[id] || null;
+export const programsForLevel = (level) => PROGRAMS.filter((p) => p.level === level);
